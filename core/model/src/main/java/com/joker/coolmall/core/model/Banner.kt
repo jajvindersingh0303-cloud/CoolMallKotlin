@@ -1,19 +1,50 @@
 package com.joker.coolmall.core.model
 
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
 
 /**
  * 轮播图模型
  */
 @Serializable
 data class Banner(
-    val id: Long,
-    val createTime: String,
-    val updateTime: String,
-    val description: JsonElement? = null,
-    val path: JsonElement? = null,
-    val pic: String,
-    val sortNum: Long,
-    val status: Long
+
+    /**
+     * ID
+     */
+    val id: Long = 0,
+
+    /**
+     * 描述
+     */
+    val description: String = "",
+
+    /**
+     * 跳转路径
+     */
+    val path: String = "",
+
+    /**
+     * 图片
+     */
+    val pic: String = "",
+
+    /**
+     * 排序
+     */
+    val sortNum: Int = 0,
+
+    /**
+     * 状态 1:启用 2:禁用
+     */
+    val status: Int = 1,
+
+    /**
+     * 创建时间
+     */
+    val createTime: String? = null,
+
+    /**
+     * 更新时间
+     */
+    val updateTime: String? = null
 )
