@@ -1,5 +1,5 @@
 plugins {
-    id("com.joker.coolmall.android.library")
+    id("com.joker.coolmall.android.feature")
 }
 
 android {
@@ -11,10 +11,4 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
 }
