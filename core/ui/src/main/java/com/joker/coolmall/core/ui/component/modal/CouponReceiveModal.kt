@@ -23,20 +23,24 @@ import com.joker.coolmall.core.ui.component.coupon.CouponCard
 import com.joker.coolmall.core.ui.component.coupon.CouponCardMode
 
 /**
- * 优惠券领取底部弹出层
+ * 优惠券弹出层
  *
  * @param visible 是否显示
  * @param onDismiss 关闭回调
  * @param coupons 优惠券列表
- * @param onCouponReceive 优惠券领取回调，参数为优惠券ID
+ * @param title 弹出层标题，默认为"领取优惠券"
+ * @param mode 优惠券卡片模式，默认为RECEIVE
+ * @param onCouponAction 优惠券操作回调，参数为优惠券ID
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CouponReceiveModal(
+fun CouponModal(
     visible: Boolean,
     onDismiss: () -> Unit,
     coupons: List<Coupon> = emptyList(),
-    onCouponReceive: (Long) -> Unit = {}
+    title: String = "领取优惠券",
+    mode: CouponCardMode = CouponCardMode.RECEIVE,
+    onCouponAction: (Long) -> Unit = {}
 ) {
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true
@@ -45,28 +49,31 @@ fun CouponReceiveModal(
     BottomModal(
         visible = visible,
         onDismiss = onDismiss,
-        title = "领取优惠券",
+        title = title,
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.background,
         indicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
     ) {
-        CouponReceiveModalContent(
+        CouponModalContent(
             coupons = coupons,
-            onCouponReceive = onCouponReceive
+            mode = mode,
+            onCouponAction = onCouponAction
         )
     }
 }
 
 /**
- * 优惠券领取弹出层内容
+ * 优惠券弹出层内容
  *
  * @param coupons 优惠券列表
- * @param onCouponReceive 优惠券领取回调
+ * @param mode 优惠券卡片模式
+ * @param onCouponAction 优惠券操作回调
  */
 @Composable
-private fun CouponReceiveModalContent(
+private fun CouponModalContent(
     coupons: List<Coupon>,
-    onCouponReceive: (Long) -> Unit
+    mode: CouponCardMode,
+    onCouponAction: (Long) -> Unit
 ) {
     WrapColumn {
         LazyColumn(
@@ -77,8 +84,8 @@ private fun CouponReceiveModalContent(
             items(coupons) { coupon ->
                 CouponCard(
                     coupon = coupon,
-                    mode = CouponCardMode.RECEIVE,
-                    onActionClick = { onCouponReceive(coupon.id) },
+                    mode = mode,
+                    onActionClick = { onCouponAction(coupon.id) },
                     modifier = Modifier.padding(bottom = SpaceVerticalMedium)
                 )
             }
@@ -87,16 +94,17 @@ private fun CouponReceiveModalContent(
 }
 
 /**
- * 优惠券领取弹出层预览
+ * 优惠券弹出层预览
  */
 @Preview(showBackground = true)
 @Composable
-private fun CouponReceiveModalPreview() {
+private fun CouponModalPreview() {
     AppTheme {
         Column {
-            CouponReceiveModalContent(
+            CouponModalContent(
                 coupons = previewAvailableCoupons,
-                onCouponReceive = {}
+                mode = CouponCardMode.RECEIVE,
+                onCouponAction = {}
             )
         }
     }
